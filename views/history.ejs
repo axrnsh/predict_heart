@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prediction History</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <div class="container mt-5">
+        <a href="#" id="logoutBtn" class="btn btn-danger position-fixed" style="top: 20px; right: 20px; z-index: 1000;">
+            Logout
+        </a>
+        <h2 class="text-center mb-4">Prediction History</h2>
+
+        <% if (predictions.length===0) { %>
+            <div class="alert alert-info text-center">No prediction history found.</div>
+            <% } else { %>
+                <div class="table-responsive card shadow-sm p-3">
+                    <table class="table table-striped align-middle text-center">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date</th>
+                                <th>Patient No.</th>
+                                <th>Numeric Result</th>
+                                <th>Result</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% predictions.forEach(pred=> { %>
+                                <tr>
+                                    <td>
+                                        <%= new Date(pred.createdAt).toLocaleString() %>
+                                    </td>
+                                    <td>
+                                        <%= pred.inputData.patientNumber %>
+                                    </td>
+                                    <td>
+                                        <%= pred.result %>
+                                    </td>
+                                    <td
+                                        class="<%= pred.result === 1 ? 'text-danger fw-bold' : 'text-success fw-bold' %>">
+                                        <%= pred.result===1 ? 'Heart Disease' : 'No Heart Disease' %>
+                                    </td>
+                                    <td>
+                                        <a href="/history/<%= pred._id %>"
+                                            class="btn btn-sm btn-outline-danger">Details</a>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+                <% } %>
+
+                    <div class="text-center mt-4">
+                        <a href="/index" class="btn btn-danger">New Prediction</a>
+                    </div>
+    </div>
+</body>
+
+</html>
+
+<script>
+    document.getElementById("logoutBtn").addEventListener("click", async (e) => {
+        e.preventDefault();
+        try {
+            await fetch("/auth/logout", {
+                method: "POST",
+                credentials: "include"
+            });
+            window.location.href = "/login";
+        } catch (error) {
+            console.error("Logout failed:", error);
+            alert("Logout failed. Please try again.");
+        }
+    });
+</script>

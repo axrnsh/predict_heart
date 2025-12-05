@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prediction Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+    <div class="container mt-5">
+        <a href="#" id="logoutBtn" class="btn btn-danger position-fixed" style="top: 20px; right: 20px; z-index: 1000;">
+            Logout
+        </a>
+        <h2 class="text-center mb-4">Prediction Result</h2>
+
+        <div class="card shadow-sm p-4 mb-5">
+            <h4 class="mb-3 text-center">
+                Result: <%= result %>
+            </h4>
+
+            <h5 class="text-center">
+                <span class="<%= result === 1 ? 'text-danger fw-bold' : 'text-success fw-bold' %>">
+                    <%= result===1 ? 'Heart Disease' : 'No Heart Disease' %>
+                </span>
+            </h5>
+
+            <h5 class="text-center text-secondary mb-3">
+                Patient Number: <strong>
+                    <%= inputData.patientNumber %>
+                </strong>
+            </h5>
+
+            <h5>Input Details:</h5>
+            <table class="table table-bordered mt-3">
+                <tbody>
+                    <% for (const [key, value] of Object.entries(inputData)) { %>
+                        <tr>
+                            <th>
+                                <%= key %>
+                            </th>
+                            <td>
+                                <%= value %>
+                            </td>
+                        </tr>
+                        <% } %>
+                </tbody>
+            </table>
+
+            <div class="text-center mt-4">
+                <a href="/index" class="btn btn-danger">Back to Prediction</a>
+                <a href="/history" class="btn btn-outline-secondary">View History</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+
+<script>
+    document.getElementById("logoutBtn").addEventListener("click", async (e) => {
+        e.preventDefault();
+        try {
+            await fetch("/auth/logout", {
+                method: "POST",
+                credentials: "include"
+            });
+            window.location.href = "/login";
+        } catch (error) {
+            console.error("Logout failed:", error);
+            alert("Logout failed. Please try again.");
+        }
+    });
+</script>
